@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617; /* Deep Technical Navy/Black */
+  --foreground: #f0f0f0; /* Crisp HUD White/Grey */
+  --accent-glow: #22d3ee; /* Electric Cyan HUD lines */
+  --glass-white: rgba(255, 255, 255, 0.03);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-hud-bg: var(--background);
+  --color-hud-text: var(--foreground);
+  --color-hud-accent: var(--accent-glow);
+  --color-hud-glass: var(--glass-white);
+  
+  --shadow-hud-glow: 0 0 15px var(--accent-glow);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.02em;
+}
+
+/* 1px Technical Grid Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism for HUD Panels */
+.hud-panel {
+  background: var(--glass-white);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Thin HUD Frame Lines */
+.hud-frame-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+}
+.hud-frame-line.horizontal {
+  height: 1px;
+  width: 100%;
+}
+.hud-frame-line.vertical {
+  width: 1px;
+  height: 100%;
+}
+
+/* Custom Scrollbar for extreme technical look */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-glow);
 }
